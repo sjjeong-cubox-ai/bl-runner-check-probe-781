@@ -1,0 +1,9 @@
+name: reopen
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ github.event.action }}" = reopened
