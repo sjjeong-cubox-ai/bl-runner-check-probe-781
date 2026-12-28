@@ -1,0 +1,9 @@
+name: queued
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  queued:
+    runs-on: bl-probe-no-such-runner
+    steps:
+      - run: echo never

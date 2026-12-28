@@ -1,0 +1,9 @@
+name: slow
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 900
