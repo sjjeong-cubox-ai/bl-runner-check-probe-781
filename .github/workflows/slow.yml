@@ -1,0 +1,14 @@
+name: slow
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 30
+  after:
+    needs: slow
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
