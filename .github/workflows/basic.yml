@@ -1,0 +1,24 @@
+name: basic
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test ! -f ctl/fail
+  skip-if:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo never
+  skip-needs:
+    needs: fail
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
