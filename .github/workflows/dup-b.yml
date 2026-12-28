@@ -1,0 +1,9 @@
+name: dup-b
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  dup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: "false"

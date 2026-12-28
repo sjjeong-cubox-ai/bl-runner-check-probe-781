@@ -1,0 +1,12 @@
+name: both
+on:
+  push:
+    branches: ['states*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  both:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ github.event_name }}" = pull_request
